@@ -1,18 +1,40 @@
-size = int(input("Enter number of elements: "))
+def threeSum(nums):
+    nums.sort()
+    result = []
 
-values = list(map(int, input("Enter the elements: ").split()))
+    for i in range(len(nums)):
 
-goal = int(input("Enter the target: "))
+        if i > 0 and nums[i] == nums[i - 1]:
+            continue
 
-positions = {}
+        left = i + 1
+        right = len(nums) - 1
 
-for current_index, current_value in enumerate(values):
-    remaining = goal - current_value
+        while left < right:
 
-    if remaining in positions:
-        print(sorted([positions[remaining], current_index]))
-        break
+            total = nums[i] + nums[left] + nums[right]
 
-    positions[current_value] = current_index
-else:
-    print(None)
+            if total == 0:
+                result.append([nums[i], nums[left], nums[right]])
+
+                left += 1
+                right -= 1
+
+                while left < right and nums[left] == nums[left - 1]:
+                    left += 1
+
+                while left < right and nums[right] == nums[right + 1]:
+                    right -= 1
+
+            elif total < 0:
+                left += 1
+            else:
+                right -= 1
+
+    return result
+
+
+
+nums = list(map(int, input("Enter numbers separated by space: ").split()))
+
+print(threeSum(nums))
