@@ -1,40 +1,55 @@
-def threeSum(nums):
-    nums.sort()
-    result = []
+#include <iostream>
+#include <vector>
+#include <queue>
 
-    for i in range(len(nums)):
+using namespace std;
 
-        if i > 0 and nums[i] == nums[i - 1]:
-            continue
+bool canFinish(int n, vector<vector<int>>& pre) {
 
-        left = i + 1
-        right = len(nums) - 1
+    vector<vector<int>> adj(n);
+    vector<int> indeg(n, 0);
 
-        while left < right:
+    for (auto &x : pre) {
+        int course = x[0];
+        int req = x[1];
 
-            total = nums[i] + nums[left] + nums[right]
+        adj[req].push_back(course);
+        indeg[course]++;
+    }
 
-            if total == 0:
-                result.append([nums[i], nums[left], nums[right]])
+    queue<int> q;
 
-                left += 1
-                right -= 1
+    for (int i = 0; i < n; i++) {
+        if (indeg[i] == 0)
+            q.push(i);
+    }
 
-                while left < right and nums[left] == nums[left - 1]:
-                    left += 1
+    int done = 0;
 
-                while left < right and nums[right] == nums[right + 1]:
-                    right -= 1
+    while (!q.empty()) {
 
-            elif total < 0:
-                left += 1
-            else:
-                right -= 1
+        int cur = q.front();
+        q.pop();
 
-    return result
+        done++;
 
+        for (int nxt : adj[cur]) {
+            indeg[nxt]--;
 
+            if (indeg[nxt] == 0)
+                q.push(nxt);
+        }
+    }
 
-nums = list(map(int, input("Enter numbers separated by space: ").split()))
+    return done == n;
+}
 
-print(threeSum(nums))
+int main() {
+
+    int n = 2;
+    vector<vector<int>> pre = {{1,0},{0,1}};
+
+    cout << canFinish(n, pre);
+
+    return 0;
+}
